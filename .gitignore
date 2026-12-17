@@ -1,0 +1,7 @@
+.tmp/
+node_modules/
+test-out.txt
+*.log
+screenshots/
+.DS_Store
+Thumbs.db

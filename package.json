@@ -1,0 +1,50 @@
+{
+  "name": "agentcoord",
+  "version": "3.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Multi-role team orchestration plugin for DeepSeek Harness (DSH): managed sessions, work/review handoffs, Git delivery evidence and safe recovery.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kongdazhong/AgentCoord.git"
+  },
+  "homepage": "https://github.com/kongdazhong/AgentCoord#readme",
+  "bugs": {
+    "url": "https://github.com/kongdazhong/AgentCoord/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "multi-agent",
+    "orchestration"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "*.js",
+    "lib/*.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}
